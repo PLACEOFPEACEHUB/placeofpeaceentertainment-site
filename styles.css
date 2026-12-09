@@ -77,10 +77,11 @@ main{display:block}
 .book{display:flex;flex-direction:column;gap:1rem}
 .cover{aspect-ratio:2/3;display:flex;flex-direction:column;justify-content:space-between;padding:1.6rem;border:1px solid var(--line);background:linear-gradient(160deg,var(--surface2),var(--black2));position:relative;overflow:hidden}
 .cover::after{content:"";position:absolute;left:0;top:0;bottom:0;width:.55rem;background:var(--gold)}
-.cover.goldbg{background:linear-gradient(160deg,#2a2110,#171106)}
 .cover .ct{font-family:var(--serif);font-size:1.9rem;line-height:1.15;text-transform:uppercase}
 .cover .ca{font-size:.8rem;letter-spacing:.26em;text-transform:uppercase;color:var(--muted)}
 .cover .cp{font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.bookcover{border:1px solid var(--line);border-left:.55rem solid var(--gold);background:var(--black2);box-shadow:0 1.2rem 2.4rem rgba(0,0,0,.55)}
+.bookcover img{display:block;width:100%;height:auto}
 .book p{color:var(--cream-dim);margin:0}
 
 /* Tiles and slate */
