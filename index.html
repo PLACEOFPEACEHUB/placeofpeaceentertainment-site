@@ -144,6 +144,7 @@
 </script>
 <script src="assets/analytics.js" defer></script>
 <script src="assets/reveal.js" defer></script>
+<script src="assets/hero-video.js" defer></script>
 <link rel="stylesheet" href="styles.css">
 <noscript><style>.reveal{opacity:1 !important;transform:none !important}</style></noscript>
 </head>
@@ -158,9 +159,14 @@
 <section class="hero-bleed">
 <figure class="keyart">
 <img src="assets/keyart-home-1600.jpg" srcset="assets/keyart-home-800.jpg 800w, assets/keyart-home-1600.jpg 1400w" sizes="100vw" alt="Place of Peace Entertainment key art: crowd and lights at a Place of Peace Invitational event under a dark cinematic grade" width="1400" height="787" fetchpriority="high">
+<video class="hero-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
+<source data-src="assets/hero-home.webm" type="video/webm">
+<source data-src="assets/hero-home.mp4" type="video/mp4">
+</video>
 </figure>
 <div class="shade" aria-hidden="true"></div>
 <div class="accentbar" aria-hidden="true"></div>
+<button class="hero-toggle" type="button" aria-pressed="false" hidden>Pause the film</button>
 <div class="hero-copy"><div class="wrap">
 <p class="kicker rise">Place of Peace Entertainment LLC · New Jersey</p>
 <h1 class="display rise"><span class="stack">Create Worlds.</span><span class="crop">Own <span class="gold">Culture.</span></span></h1>

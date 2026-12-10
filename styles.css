@@ -118,6 +118,17 @@ main{display:block}
 .hero-bleed .lede{color:var(--cream);text-shadow:0 1px 14px rgba(0,0,0,.7)}
 .hero-bleed .btnrow{margin-top:2rem}
 .hero-bleed .accentbar{position:absolute;left:0;top:0;bottom:0;width:.65rem;background:var(--accent);z-index:3}
+/* Hero film (criterion 4): the film sits over the poster key art inside the same figure
+   and fades in only when it can play. The poster stays the first paint, the LCP element
+   and the permanent fallback; the film carries the house grade baked in at encode time,
+   so no CSS filter is applied to it. The toggle is the pause path: quiet by design, so
+   the hero keeps exactly one primary action. */
+.hero-bleed .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s var(--ease-io);pointer-events:none}
+.hero-bleed .hero-video.on{opacity:1}
+.hero-toggle{position:absolute;right:1.1rem;bottom:1.1rem;z-index:4;background:rgba(10,9,6,.72);color:var(--cream);border:1px solid var(--gold-deep);padding:.45rem .9rem;font-family:inherit;font-size:var(--fs-caption);letter-spacing:.06em;cursor:pointer}
+.hero-toggle:hover{color:var(--gold);border-color:var(--gold)}
+.hero-toggle[hidden]{display:none}
+.hero-toggle:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 /* Signature motif strip (criterion 10): the property's motif, drawn in its accent, under every hero. */
 .sigband{height:1.6rem;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--black2)}
 body[data-sig="rooted"] .sigband{background-image:repeating-linear-gradient(90deg,transparent 0 44px,var(--accent-deep) 44px 46px)}
@@ -214,8 +225,9 @@ footer.site .small{color:var(--muted)}
 
 /* Motion grammar (criterion 5): eases and duration bands in :root.
    Behaviours: (1) entrance rise, (2) scroll reveal, (3) hover and state change,
-   (4) slow Ken Burns drift on hero key art. What never moves: the seal, the wordmark,
-   status chips, body copy, form controls. */
+   (4) slow Ken Burns drift on hero key art, (5) the home hero film, attached after
+   load and faded in over its poster, with a toggle as its pause path.
+   What never moves: the seal, the wordmark, status chips, body copy, form controls. */
 @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
 @keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.06)}}
 .rise{animation:rise var(--dur-entrance) var(--ease-out) both}
@@ -228,6 +240,8 @@ footer.site .small{color:var(--muted)}
   html{scroll-behavior:auto}
   .rise,.rise2,.rise3{animation:none}
   .hero-bleed .keyart img{animation:none}
+  .hero-bleed .hero-video{display:none}
+  .hero-toggle{display:none}
   .reveal{opacity:1;transform:none;transition:none}
   .btn,.tile{transition:none}
 }
