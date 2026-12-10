@@ -128,6 +128,20 @@ main{display:block}
 .hero-toggle{position:absolute;right:1.1rem;bottom:1.1rem;z-index:4;background:rgba(10,9,6,.72);color:var(--cream);border:1px solid var(--gold-deep);padding:.45rem .9rem;font-family:inherit;font-size:var(--fs-caption);letter-spacing:.06em;cursor:pointer}
 .hero-toggle:hover{color:var(--gold);border-color:var(--gold)}
 .hero-toggle[hidden]{display:none}
+/* Hero film geometry fix (CLS): on the film hero the section height is a pure
+   function of width at the poster's exact ratio (787 over 1400, written as a vw
+   clamp: the aspect ratio property on an inset filled box resolves against the
+   width and collapses the box, so it is not used for sizing here), floored by a
+   constant rem tall enough to hold the hero copy at phone widths and capped by
+   a stable svh ceiling. The figure, the poster image and the film are all one
+   identical absolute fill box (inset 0 of the section), so the swap from poster
+   to film is a paint change only and no replaced element is ever sized by its
+   own intrinsic dimensions. The copy is out of flow, anchored to the bottom,
+   and the toggle is absolute: neither the swap, nor the toggle appearing, nor
+   the copy can resize the box or move anything below it. */
+.hero-bleed.film{display:block;min-height:0;height:clamp(40rem,56.214vw,94svh)}
+.hero-bleed.film .keyart img{position:absolute;inset:0;width:100%;height:100%}
+.hero-bleed.film .hero-copy{position:absolute;left:0;right:0;bottom:0;z-index:2}
 .hero-toggle:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 /* Signature motif strip (criterion 10): the property's motif, drawn in its accent, under every hero. */
 .sigband{height:1.6rem;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--black2)}
@@ -161,6 +175,11 @@ body:not([data-sig]) .sigband{background-image:radial-gradient(var(--gold-deep) 
 .cover .cp{font-size:var(--fs-micro);letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
 .bookcover{border:1px solid var(--line);border-left:.55rem solid var(--gold);background:var(--black2);box-shadow:0 1.2rem 2.4rem rgba(0,0,0,.55)}
 .bookcover img{display:block;width:100%;height:auto}
+/* Ultra real book renderings carry their own depth and shadow, so the flat frame
+   devices come off any container holding one; the signature top bar stays. */
+.bookcover.book3d{border:0;background:transparent;box-shadow:none}
+.book .bookcover.book3d.sig-top{border-top:.35rem solid var(--accent)}
+.photo.book3d::before{display:none}
 .book p{color:var(--cream-dim);margin:0}
 .book .sig-top{border-top:.35rem solid var(--accent)}
 
