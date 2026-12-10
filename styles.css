@@ -1,5 +1,10 @@
-/* Place of Peace Entertainment — design system v2, cinematic dark first */
+/* Place of Peace Entertainment — design system v3, franchise worlds (staging) */
 /* Self hosted brand type: Fraunces (display serif) and Archivo (grotesque), both SIL OFL 1.1, see assets/fonts/FONTS.md */
+/* Type scale (criterion 1, documented in APEX_FRANCHISE_WORLDS_STAGING_2026-12-10.md):
+   display clamp(3rem,9vw,6.2rem) · page clamp(2.6rem,6vw,4.4rem) · section clamp(1.9rem,4vw,2.9rem) ·
+   sub 1.35rem · lede clamp(1.1rem,2vw,1.35rem) · body 1.02rem · small .9rem · label .85rem ·
+   caption .82rem · kicker .8rem · micro .75rem · stat 3rem · numeral 2rem · wordmark 1.3rem ·
+   big404 clamp(5rem,18vw,12rem). Every rendered font size on the flagship pages is one of these steps. */
 @font-face{font-family:'Fraunces';src:url('assets/fonts/fraunces-var.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
 @font-face{font-family:'Archivo';src:url('assets/fonts/archivo-var.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
 :root{
@@ -15,10 +20,42 @@
   --line:#38301e;
   --serif:'Fraunces',Georgia,'Iowan Old Style',serif;
   --sans:'Archivo',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --accent:#e6b93d;
+  --accent-ink:#e6b93d;
+  --accent-deep:#8a6d1f;
+  --fs-display:clamp(3rem,9vw,6.2rem);
+  --fs-page:clamp(2.6rem,6vw,4.4rem);
+  --fs-section:clamp(1.9rem,4vw,2.9rem);
+  --fs-sub:1.35rem;
+  --fs-lede:clamp(1.1rem,2vw,1.35rem);
+  --fs-body:1.02rem;
+  --fs-small:.9rem;
+  --fs-label:.85rem;
+  --fs-caption:.82rem;
+  --fs-kicker:.8rem;
+  --fs-micro:.75rem;
+  --fs-stat:3rem;
+  --fs-numeral:2rem;
+  --fs-wordmark:1.3rem;
+  --fs-big404:clamp(5rem,18vw,12rem);
+  --ease-out:cubic-bezier(.22,.61,.36,1);
+  --ease-io:ease-in-out;
+  --dur-entrance:.9s;
+  --dur-reveal:.7s;
+  --dur-state:.25s;
+  --dur-kenburns:22s;
 }
+/* Per franchise signatures (criterion 10). Gold stays the house thread on every page;
+   the accent, the motif strip and the display treatment are what change per property. */
+body[data-sig="rooted"]{--accent:#c97b5e;--accent-ink:#e0a583;--accent-deep:#7a4632}
+body[data-sig="built"]{--accent:#3f8f7a;--accent-ink:#6fc4ab;--accent-deep:#24584a}
+body[data-sig="still"]{--accent:#8a7bb8;--accent-ink:#b3a6dd;--accent-deep:#4d4276}
+body[data-sig="invitational"]{--accent:#c0392b;--accent-ink:#e88a7a;--accent-deep:#6e1f16}
+body[data-sig="surrender"]{--accent:#3d5a80;--accent-ink:#93b0d8;--accent-deep:#22344d}
+body[data-sig="games"]{--accent:#35b6c9;--accent-ink:#6fd3e0;--accent-deep:#1d6a76}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--black);color:var(--cream);font-family:var(--sans);line-height:1.65;font-size:1.02rem}
+body{margin:0;background:var(--black);color:var(--cream);font-family:var(--sans);line-height:1.65;font-size:var(--fs-body)}
 ::selection{background:var(--gold);color:#111}
 a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
 a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
@@ -28,23 +65,29 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 /* Header system */
 .masthead{position:sticky;top:0;z-index:20;background:rgba(10,9,6,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
 .masthead .row{max-width:76rem;margin:0 auto;padding:.9rem 1.5rem;display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 2rem}
-.wordmark{font-family:var(--serif);font-size:1.3rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cream);text-decoration:none;font-weight:700}
+.wordmark{font-family:var(--serif);font-size:var(--fs-wordmark);letter-spacing:.16em;text-transform:uppercase;color:var(--cream);text-decoration:none;font-weight:700}
 .wordmark span{color:var(--gold)}
 nav.main ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.3rem 1.3rem}
-nav.main a{color:var(--cream-dim);text-decoration:none;font-size:.86rem;letter-spacing:.14em;text-transform:uppercase}
+nav.main a{color:var(--cream-dim);text-decoration:none;font-size:var(--fs-label);letter-spacing:.14em;text-transform:uppercase}
 nav.main a:hover{color:var(--gold)}
 nav.main a[aria-current="page"]{color:var(--gold);border-bottom:2px solid var(--gold);padding-bottom:.15rem}
 
 /* Type system */
 h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.05;margin:0}
-h1.display{font-size:clamp(3rem,9vw,6.2rem);letter-spacing:.005em;text-transform:uppercase}
-h1.page{font-size:clamp(2.6rem,6vw,4.4rem);text-transform:uppercase}
-h2{font-size:clamp(1.9rem,4vw,2.9rem);margin:0 0 1rem}
-h3{font-size:1.35rem}
-.kicker{font-size:.8rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);font-weight:700;margin:0 0 1rem}
-.lede{font-size:clamp(1.1rem,2vw,1.35rem);color:var(--cream-dim);max-width:38rem;line-height:1.55}
-.small{font-size:.9rem;color:var(--muted)}
+h1.display{font-size:var(--fs-display);letter-spacing:.005em;text-transform:uppercase}
+h1.page{font-size:var(--fs-page);text-transform:uppercase}
+h2{font-size:var(--fs-section);margin:0 0 1rem}
+h3{font-size:var(--fs-sub)}
+.kicker{font-size:var(--fs-kicker);letter-spacing:.34em;text-transform:uppercase;color:var(--accent-ink);font-weight:700;margin:0 0 1rem}
+.lede{font-size:var(--fs-lede);color:var(--cream-dim);max-width:38rem;line-height:1.55}
+.small{font-size:var(--fs-small);color:var(--muted)}
 .gold{color:var(--gold)}
+/* Display voice (criterion 2): one signature treatment per hero. The stacked display lines
+   carry one oversized cropped line and one outlined word; the treatment is the property's own. */
+.display .stack{display:block}
+.display .crop{display:block;line-height:.92;letter-spacing:-.015em}
+.display .outline{color:var(--cream);-webkit-text-stroke:2px var(--cream)}
+@supports not (-webkit-text-stroke:2px black){.display .outline{color:var(--gold)}}
 
 /* Layout */
 .wrap{max-width:76rem;margin:0 auto;padding:0 1.5rem}
@@ -52,27 +95,49 @@ section.band{padding:5rem 0}
 section.band.alt{background:var(--black2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 main{display:block}
 
-/* Hero */
+/* Hero (legacy split hero, kept for unchanged pages) */
 .hero{position:relative;padding:6rem 0 5rem;overflow:hidden;background:radial-gradient(60rem 30rem at 85% 0%,#241c0d 0%,var(--black) 55%)}
 .hero .grid2{display:grid;grid-template-columns:1.25fr .75fr;gap:3rem;align-items:center}
 .hero figure{margin:0;position:relative}
 .hero figure::before{content:"";position:absolute;inset:0;transform:translate(1.1rem,1.1rem);border:2px solid var(--gold-deep);z-index:0}
 .hero figure img{position:relative;z-index:1;width:100%;height:auto;display:block;filter:saturate(.92) contrast(1.05)}
-.hero figcaption{position:relative;z-index:1;margin-top:1.4rem;font-size:.82rem;color:var(--muted);letter-spacing:.06em}
-.tagstrip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:1rem 0;text-align:center;font-family:var(--serif);letter-spacing:.3em;text-transform:uppercase;font-size:.85rem;color:var(--cream-dim)}
+.hero figcaption{position:relative;z-index:1;margin-top:1.4rem;font-size:var(--fs-caption);color:var(--muted);letter-spacing:.06em}
+.tagstrip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:1rem 0;text-align:center;font-family:var(--serif);letter-spacing:.3em;text-transform:uppercase;font-size:var(--fs-label);color:var(--cream-dim)}
 .tagstrip p{margin:0}
 .tagstrip b{color:var(--gold);font-weight:700}
 
+/* Full bleed key art hero (criterion 12): key art leads edge to edge, type supports, one primary action. */
+.hero-bleed{position:relative;min-height:82vh;display:flex;align-items:flex-end;overflow:hidden;background:var(--black)}
+.hero-bleed .keyart{position:absolute;inset:0;margin:0}
+.hero-bleed .keyart img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.92) contrast(1.05)}
+.hero-bleed .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,9,6,.42) 0%,rgba(10,9,6,.28) 30%,rgba(10,9,6,.62) 55%,rgba(10,9,6,.88) 78%,var(--black) 100%)}
+.hero-bleed .hero-copy{position:relative;z-index:2;width:100%;padding:5rem 0 4rem}
+.hero-bleed .hero-copy .wrap{max-width:76rem}
+.hero-bleed h1.display{text-shadow:0 2px 26px rgba(0,0,0,.65)}
+.hero-bleed .kicker{text-shadow:0 1px 12px rgba(0,0,0,.9),0 0 4px rgba(0,0,0,.9)}
+.hero-bleed .lede{color:var(--cream);text-shadow:0 1px 14px rgba(0,0,0,.7)}
+.hero-bleed .btnrow{margin-top:2rem}
+.hero-bleed .accentbar{position:absolute;left:0;top:0;bottom:0;width:.65rem;background:var(--accent);z-index:3}
+/* Signature motif strip (criterion 10): the property's motif, drawn in its accent, under every hero. */
+.sigband{height:1.6rem;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--black2)}
+body[data-sig="rooted"] .sigband{background-image:repeating-linear-gradient(90deg,transparent 0 44px,var(--accent-deep) 44px 46px)}
+body[data-sig="built"] .sigband{background-image:repeating-linear-gradient(0deg,var(--accent-deep) 0 5px,transparent 5px 22px)}
+body[data-sig="still"] .sigband{background-image:repeating-linear-gradient(45deg,transparent 0 18px,var(--accent-deep) 18px 20px)}
+body[data-sig="invitational"] .sigband{background-image:repeating-linear-gradient(135deg,var(--accent-deep) 0 2px,transparent 2px 16px)}
+body[data-sig="surrender"] .sigband{background-image:linear-gradient(var(--accent-deep) 1px,transparent 1px),linear-gradient(90deg,var(--accent-deep) 1px,transparent 1px);background-size:72px 26px}
+body[data-sig="games"] .sigband{background-image:linear-gradient(var(--accent-deep) 1px,transparent 1px),linear-gradient(90deg,var(--accent-deep) 1px,transparent 1px);background-size:26px 26px}
+body:not([data-sig]) .sigband{background-image:radial-gradient(var(--gold-deep) 1.5px,transparent 1.5px);background-size:22px 22px}
+
 /* Buttons */
-.btn{display:inline-block;background:var(--gold);color:#141005;padding:.85rem 1.7rem;text-decoration:none;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem;border:1px solid var(--gold);transition:transform .25s ease,background .25s ease,color .25s ease}
+.btn{display:inline-block;background:var(--gold);color:#141005;padding:.85rem 1.7rem;text-decoration:none;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:var(--fs-label);border:1px solid var(--gold);transition:transform var(--dur-state) var(--ease-out),background var(--dur-state) var(--ease-out),color var(--dur-state) var(--ease-out)}
 .btn:hover{background:var(--cream);border-color:var(--cream);color:#111;transform:translateY(-2px)}
 .btn.ghost{background:transparent;color:var(--cream);border:1px solid var(--cream-dim)}
 .btn.ghost:hover{border-color:var(--gold);color:var(--gold);background:transparent}
 .btnrow{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2rem}
 
 /* Status */
-.status{display:inline-block;padding:.22rem .8rem;border:1px solid var(--gold);color:var(--gold);font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;margin-bottom:1rem}
-.status.live{background:var(--gold);color:#141005}
+.status{display:inline-block;padding:.22rem .8rem;border:1px solid var(--accent);color:var(--accent-ink);font-size:var(--fs-micro);letter-spacing:.18em;text-transform:uppercase;font-weight:700;margin-bottom:1rem}
+.status.live{background:var(--gold);border-color:var(--gold);color:#141005}
 .status.dev{border-color:var(--muted);color:var(--cream-dim)}
 
 /* Books showcase */
@@ -80,63 +145,96 @@ main{display:block}
 .book{display:flex;flex-direction:column;gap:1rem}
 .cover{aspect-ratio:2/3;display:flex;flex-direction:column;justify-content:space-between;padding:1.6rem;border:1px solid var(--line);background:linear-gradient(160deg,var(--surface2),var(--black2));position:relative;overflow:hidden}
 .cover::after{content:"";position:absolute;left:0;top:0;bottom:0;width:.55rem;background:var(--gold)}
-.cover .ct{font-family:var(--serif);font-size:1.9rem;line-height:1.15;text-transform:uppercase}
-.cover .ca{font-size:.8rem;letter-spacing:.26em;text-transform:uppercase;color:var(--muted)}
-.cover .cp{font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.cover .ct{font-family:var(--serif);font-size:var(--fs-section);line-height:1.15;text-transform:uppercase}
+.cover .ca{font-size:var(--fs-kicker);letter-spacing:.26em;text-transform:uppercase;color:var(--muted)}
+.cover .cp{font-size:var(--fs-micro);letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
 .bookcover{border:1px solid var(--line);border-left:.55rem solid var(--gold);background:var(--black2);box-shadow:0 1.2rem 2.4rem rgba(0,0,0,.55)}
 .bookcover img{display:block;width:100%;height:auto}
 .book p{color:var(--cream-dim);margin:0}
+.book .sig-top{border-top:.35rem solid var(--accent)}
 
 /* Tiles and slate */
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1.4rem;margin-top:2.5rem}
-.tile{background:var(--surface);border:1px solid var(--line);padding:1.8rem;transition:transform .25s ease,border-color .25s ease}
+.tile{background:var(--surface);border:1px solid var(--line);padding:1.8rem;transition:transform var(--dur-state) var(--ease-out),border-color var(--dur-state) var(--ease-out)}
 .tile:hover{transform:translateY(-4px);border-color:var(--gold-deep)}
 .tile h3{margin-bottom:.6rem}
 .tile p{color:var(--cream-dim);margin:0 0 1rem}
-.tile .num{font-family:var(--serif);font-size:2rem;color:var(--gold);display:block;margin-bottom:.8rem}
+.tile .num{font-family:var(--serif);font-size:var(--fs-numeral);color:var(--gold);display:block;margin-bottom:.8rem}
+.tile.sig{border-top:.35rem solid var(--accent)}
 .slate{display:grid;grid-template-columns:repeat(auto-fit,minmax(20rem,1fr));gap:1.4rem;margin-top:2.5rem}
 .slate .tile.lead{grid-column:span 2;background:linear-gradient(150deg,#241c0d,var(--surface))}
 @media (max-width:760px){.slate .tile.lead{grid-column:span 1}}
 
-/* Photo band */
+/* Photo band and one photographic grade (criterion 7):
+   every photograph carries the same grade (saturate .92, contrast 1.05),
+   the offset frame device in the property accent, and a caption line naming
+   the event or source plus the credit where clearance requires one. */
 .photoband{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
 .photoband figure{margin:0}
 .photoband img{width:100%;height:auto;display:block;filter:saturate(.92) contrast(1.05)}
-.photoband figcaption{margin-top:.7rem;font-size:.82rem;color:var(--muted)}
+.photoband figcaption{margin-top:.7rem;font-size:var(--fs-caption);color:var(--muted)}
+.photo{margin:0;position:relative}
+.photo::before{content:"";position:absolute;inset:0;transform:translate(.9rem,.9rem);border:2px solid var(--accent-deep);z-index:0;pointer-events:none}
+.photo img{position:relative;z-index:1;width:100%;height:auto;display:block;filter:saturate(.92) contrast(1.05)}
+.photo figcaption{position:relative;z-index:1;margin-top:1.3rem;font-size:var(--fs-caption);color:var(--muted);letter-spacing:.04em;line-height:1.5}
+.photo figcaption .credit{display:block;color:var(--cream-dim);letter-spacing:.1em;text-transform:uppercase;font-size:var(--fs-micro);margin-top:.3rem}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:2.2rem;margin-top:2.5rem}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem;margin-top:2.5rem}
+@media (max-width:760px){.duo{grid-template-columns:1fr}}
 
 /* Note, prose, stats */
-.note{border-left:4px solid var(--gold);background:var(--surface);padding:1.4rem 1.6rem;margin:2.5rem 0;color:var(--cream-dim)}
+.note{border-left:4px solid var(--accent);background:var(--surface);padding:1.4rem 1.6rem;margin:2.5rem 0;color:var(--cream-dim)}
 .note strong{color:var(--cream)}
 .prose{max-width:46rem}
 .prose p{color:var(--cream-dim)}
 .prose h2{margin-top:3rem}
 .statrow{display:flex;flex-wrap:wrap;gap:3rem;margin-top:2.5rem}
-.stat .n{font-family:var(--serif);font-size:3rem;color:var(--gold);display:block;line-height:1}
-.stat .l{font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.stat .n{font-family:var(--serif);font-size:var(--fs-stat);color:var(--gold);display:block;line-height:1}
+.stat .l{font-size:var(--fs-kicker);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+
+/* Event history (Invitational world) */
+.events{display:flex;flex-direction:column;gap:0;margin-top:2.5rem;border-top:1px solid var(--line)}
+.event{display:grid;grid-template-columns:11rem 1fr;gap:2rem;padding:2.2rem 0;border-bottom:1px solid var(--line)}
+.event .when{font-family:var(--serif);font-size:var(--fs-sub);color:var(--accent-ink);line-height:1.2}
+.event .when span{display:block;font-family:var(--sans);font-size:var(--fs-caption);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:.5rem}
+.event h3{margin-bottom:.7rem}
+.event p{color:var(--cream-dim);margin:0 0 .8rem;max-width:46rem}
+.event p:last-child{margin-bottom:0}
+@media (max-width:760px){.event{grid-template-columns:1fr;gap:.6rem}}
 
 /* Footer system */
 footer.site{background:#060504;border-top:1px solid var(--line);padding:4rem 0 3rem;margin-top:0}
-footer.site .fmark{font-family:var(--serif);font-size:1.6rem;letter-spacing:.14em;text-transform:uppercase}
+footer.site .fmark{font-family:var(--serif);font-size:var(--fs-sub);letter-spacing:.14em;text-transform:uppercase}
 footer.site .fmark span{color:var(--gold)}
 footer.site ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.5rem 1.6rem;margin:1.4rem 0}
 footer.site a{color:var(--cream-dim)}
 footer.site a:hover{color:var(--gold)}
 footer.site .small{color:var(--muted)}
-.big404{font-family:var(--serif);font-size:clamp(5rem,18vw,12rem);line-height:.95;color:var(--gold)}
+.big404{font-family:var(--serif);font-size:var(--fs-big404);line-height:.95;color:var(--gold)}
 
-/* Motion */
+/* Motion grammar (criterion 5): eases and duration bands in :root.
+   Behaviours: (1) entrance rise, (2) scroll reveal, (3) hover and state change,
+   (4) slow Ken Burns drift on hero key art. What never moves: the seal, the wordmark,
+   status chips, body copy, form controls. */
 @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
-.rise{animation:rise .9s ease both}
-.rise2{animation:rise .9s ease .15s both}
-.rise3{animation:rise .9s ease .3s both}
+@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.06)}}
+.rise{animation:rise var(--dur-entrance) var(--ease-out) both}
+.rise2{animation:rise var(--dur-entrance) var(--ease-out) .15s both}
+.rise3{animation:rise var(--dur-entrance) var(--ease-out) .3s both}
+.hero-bleed .keyart img{animation:kenburns var(--dur-kenburns) var(--ease-io) infinite alternate}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity var(--dur-reveal) var(--ease-out),transform var(--dur-reveal) var(--ease-out)}
+.reveal.in{opacity:1;transform:translateY(0)}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .rise,.rise2,.rise3{animation:none}
+  .hero-bleed .keyart img{animation:none}
+  .reveal{opacity:1;transform:none;transition:none}
   .btn,.tile{transition:none}
 }
 @media (max-width:860px){
   .hero{padding:3.5rem 0 3rem}
   .hero .grid2{grid-template-columns:1fr}
+  .hero-bleed{min-height:72vh}
   .photoband{grid-template-columns:1fr}
   section.band{padding:3.2rem 0}
   .masthead .row{padding:.8rem 1rem}
@@ -147,16 +245,16 @@ footer.site .small{color:var(--muted)}
 .embed{position:relative;aspect-ratio:16/9;background:var(--black2);border:1px solid var(--line)}
 .embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .embedwrap{max-width:52rem;margin:2rem 0}
-.embedwrap figcaption{margin-top:.7rem;font-size:.82rem;color:var(--muted)}
+.embedwrap figcaption{margin-top:.7rem;font-size:var(--fs-caption);color:var(--muted)}
 
 /* Forms */
 .pform{max-width:38rem;margin-top:2rem;display:flex;flex-direction:column;gap:1.1rem}
 .pform .field{display:flex;flex-direction:column;gap:.4rem}
-.pform label{font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cream-dim);font-weight:700}
-.pform input[type="text"],.pform input[type="email"],.pform select,.pform textarea{background:var(--surface);border:1px solid var(--line);color:var(--cream);padding:.8rem 1rem;font-family:var(--sans);font-size:1rem;width:100%}
+.pform label{font-size:var(--fs-caption);letter-spacing:.16em;text-transform:uppercase;color:var(--cream-dim);font-weight:700}
+.pform input[type="text"],.pform input[type="email"],.pform select,.pform textarea{background:var(--surface);border:1px solid var(--line);color:var(--cream);padding:.8rem 1rem;font-family:var(--sans);font-size:var(--fs-body);width:100%}
 .pform input:focus,.pform select:focus,.pform textarea:focus{outline:3px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
-.pform .check{display:flex;gap:.7rem;align-items:flex-start;font-size:.95rem;letter-spacing:0;text-transform:none;color:var(--cream-dim);font-weight:400}
-.pform .check input{width:1.2rem;height:1.2rem;margin-top:.2rem;accent-color:var(--gold)}
+.pform .check{display:flex;gap:.7rem;align-items:flex-start;font-size:var(--fs-small);letter-spacing:0;text-transform:none;color:var(--cream-dim);font-weight:400}
+.pform .check input{width:1.2rem;height:1.2rem;margin-top:.2rem;accent-color:var(--gold);font-size:inherit}
 .pform button{align-self:flex-start;cursor:pointer}
 .formstatus{font-weight:700;color:var(--gold);min-height:1.4em;margin:0}
 .formstatus.err{color:#f0a35e}
@@ -164,7 +262,7 @@ footer.site .small{color:var(--muted)}
 
 /* Search */
 .searchbox{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:2rem;max-width:44rem}
-.searchbox input{flex:1 1 16rem;background:var(--surface);border:1px solid var(--line);color:var(--cream);padding:.85rem 1rem;font-family:var(--sans);font-size:1.05rem}
+.searchbox input{flex:1 1 16rem;background:var(--surface);border:1px solid var(--line);color:var(--cream);padding:.85rem 1rem;font-family:var(--sans);font-size:var(--fs-body)}
 .searchbox input:focus{outline:3px solid var(--gold);outline-offset:1px}
 .searchresults{margin-top:2.5rem;display:flex;flex-direction:column;gap:1.2rem;max-width:46rem}
 .searchresults article{background:var(--surface);border:1px solid var(--line);padding:1.3rem 1.5rem}
