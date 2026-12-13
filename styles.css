@@ -236,6 +236,7 @@ body:not([data-sig]) .sigband{background-image:radial-gradient(var(--teal-deep) 
 footer.site{background:#07070B;border-top:1px solid var(--line);padding:4rem 0 3rem;margin-top:0}
 footer.site .fmark{font-family:var(--serif);font-size:var(--fs-sub);letter-spacing:.14em;text-transform:uppercase}
 footer.site .fmark span{color:var(--accent-ink)}
+footer.site .fslogan{font-family:var(--serif);font-size:var(--fs-body);letter-spacing:.08em;color:var(--cream);margin:.5rem 0 0}
 footer.site ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.5rem 1.6rem;margin:1.4rem 0}
 footer.site a{color:var(--cream-dim)}
 footer.site a:hover{color:var(--accent-ink)}
