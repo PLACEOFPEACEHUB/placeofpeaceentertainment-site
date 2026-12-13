@@ -280,6 +280,10 @@ footer.site .small{color:var(--muted)}
 .embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .embedwrap{max-width:52rem;margin:2rem 0}
 .embedwrap figcaption{margin-top:.7rem;font-size:var(--fs-caption);color:var(--muted)}
+/* Studio ident suite (2026-12-13): native video embeds, class-sized only */
+.identvid{width:100%;height:auto;display:block;background:var(--black)}
+.embedwrap.sq{max-width:26rem}
+.embedwrap.vt{max-width:19rem}
 
 /* Forms */
 .pform{max-width:38rem;margin-top:2rem;display:flex;flex-direction:column;gap:1.1rem}
